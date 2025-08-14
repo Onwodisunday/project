@@ -1,0 +1,31 @@
+{
+  "name": "hello-webapp",
+  "version": "1.0.0",
+  "description": "Tiny Express web app for Jenkins CI/CD + tests + SonarQube + Docker + ECR",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "jest --coverage",
+    "test:ci": "jest --coverage --reporters=default --reporters=jest-junit"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "supertest": "^7.0.0"
+  },
+  "jest-junit": {
+    "outputDirectory": "reports",
+    "outputName": "test-report.xml"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
+    "coverageReporters": ["lcov", "text-summary"]
+  }
+}
